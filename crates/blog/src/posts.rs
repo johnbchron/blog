@@ -1,4 +1,4 @@
-use std::{collections::HashMap, path::Path, sync::Arc};
+use std::{collections::HashMap, path::Path, sync::Arc, time::Instant};
 
 use chrono::NaiveDate;
 use serde::Deserialize;
@@ -104,15 +104,19 @@ pub(crate) fn load_posts(dir: &Path) -> HashMap<String, Post> {
     let slug = slug.to_string_lossy().trim_suffix(".md").to_owned();
 
     match std::fs::read_to_string(&canon_path) {
-      Ok(content) => match Post::from_markdown(&content) {
-        Ok(post) => {
-          tracing::info!(slug, %post.date, "loaded post");
-          posts.insert(slug, post);
+      Ok(content) => {
+        let start = Instant::now();
+        match Post::from_markdown(&content) {
+          Ok(post) => {
+            let duration_ms = start.elapsed().as_millis();
+            tracing::info!(duration_ms, slug, %post.date, "loaded post");
+            posts.insert(slug, post);
+          }
+          Err(e) => {
+            tracing::warn!("skipping {}: {e}", path.display());
+          }
         }
-        Err(e) => {
-          tracing::warn!("skipping {}: {e}", path.display());
-        }
-      },
+      }
       Err(e) => {
         tracing::warn!("skipping {}: read error: {e}", path.display());
       }
