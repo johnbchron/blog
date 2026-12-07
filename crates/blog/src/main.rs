@@ -122,6 +122,7 @@ fn router() -> Router<AppState> {
     .route("/atom.xml", get(self::feed::feed_xml))
     .route("/playground", get(self::playground_page::playground_page))
     .route("/playground/render", post(self::playground_page::render))
+    .route("/playground/view", post(self::playground_page::view))
 }
 
 fn determine_bind_address() -> String {

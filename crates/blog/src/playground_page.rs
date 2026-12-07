@@ -2,7 +2,7 @@ use axum::{
   extract::Form,
   response::{Html, IntoResponse},
 };
-use maud::html;
+use maud::{PreEscaped, html};
 use serde::Deserialize;
 
 use crate::{
@@ -32,16 +32,20 @@ pub(crate) async fn playground_page(
       blog renders markdown, and thus it is now my favorite markdown renderer."
     }
 
-    textarea
-      name="content"
-      rows="5"
-      spellcheck="false"
-      placeholder=(PLACEHOLDER)
-      class=(TEXTAREA_CLASS)
-      hx-post="/playground/render"
-      hx-trigger="input changed delay:100ms"
-      hx-target="#preview"
-      hx-swap="innerHTML" { }
+    form method="post" action="/playground/view" target="_blank" {
+      textarea
+        name="content"
+        rows="5"
+        spellcheck="false"
+        placeholder=(PLACEHOLDER)
+        class=(TEXTAREA_CLASS)
+        hx-post="/playground/render"
+        hx-trigger="input changed delay:100ms"
+        hx-target="#preview"
+        hx-swap="innerHTML" { }
+
+      button type="submit" class="mt-2 rounded text-sm px-3 py-2 font-bold dark:bg-dark-accent dark:text-dark-bg-1 cursor-pointer" { "Open in a new page" }
+    }
 
     hr;
 
@@ -61,4 +65,17 @@ pub(crate) async fn render(
   Form(input): Form<RenderInput>,
 ) -> impl IntoResponse {
   Html(Markdown::new(&input.content).render_to_html())
+}
+
+pub(crate) async fn view(
+  ResponseSeed(ctx, resp): ResponseSeed,
+  Form(input): Form<RenderInput>,
+) -> impl IntoResponse {
+  let page = maud::html! {
+    div class="markdown" {
+      (PreEscaped(Markdown::new(&input.content).render_to_html()))
+    }
+  };
+
+  resp.into_stream(page_wrapper("Markdown Playground", page, ctx))
 }
