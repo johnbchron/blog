@@ -42,131 +42,126 @@
 }
 
 @layer components {
-  .title {
-    @apply text-3xl font-medium tracking-tight;
-  }
-
   .link {
     @apply underline hover:decoration-transparent transition-colors duration-150;
   }
 
-  /* markdown formatting */
   .markdown {
     @apply flex flex-col gap-4 text-base/[1.5] text-light-fg dark:text-dark-fg max-w-[72ch];
+  }
 
-    & h1 {
-      @apply text-3xl font-medium tracking-tight mt-4;
+  h1 {
+    @apply text-4xl font-medium tracking-tight mt-4;
+  }
+
+  h2 {
+    @apply text-3xl font-medium tracking-tight mt-3;
+  }
+
+  h3 {
+    @apply text-2xl font-medium mt-2;
+  }
+
+  h4 {
+    @apply text-xl font-medium mt-1;
+  }
+
+  h5 {
+    @apply text-lg font-medium mt-1;
+  }
+
+  h6 {
+    @apply text-base font-medium mt-1;
+  }
+
+  p { }
+
+  a {
+    @apply link;
+  }
+
+  strong {
+    @apply font-medium;
+  }
+
+  em {
+    @apply italic;
+  }
+
+  del {
+    @apply line-through decoration-[1.5px] text-light-fg-dim dark:text-dark-fg-dim;
+  }
+
+  ul {
+    @apply list-disc pl-6 flex flex-col gap-1;
+  }
+
+  ol {
+    @apply list-decimal pl-6 flex flex-col gap-1;
+  }
+
+  blockquote {
+    @apply border-l-4 border-light-fg-dimmer dark:border-dark-fg-dimmer pl-4 text-light-fg-dim dark:text-dark-fg-dim;
+  }
+
+  code {
+    @apply p-0.75 pb-0.5 rounded text-[0.9em] font-mono;
+    @apply border border-light-fg-dimmer/50 dark:border-dark-fg-dimmer/50 bg-light-bg-2 dark:bg-dark-bg-2;
+  }
+
+  pre {
+    @apply p-4 overflow-x-auto text-sm bg-light-bg-2 dark:bg-dark-bg-2 rounded-sm my-2;
+
+    code {
+      @apply bg-transparent border-0 text-inherit p-0 rounded-none;
     }
+  }
 
-    & h2 {
-      @apply text-2xl font-medium tracking-tight mt-3;
+  hr {
+    @apply border-0 border-t border-light-fg-dimmer dark:border-dark-fg-dimmer my-2;
+  }
+
+  table {
+    @apply w-full border-collapse my-2 text-sm;
+  }
+
+  thead {
+    @apply bg-light-bg-2/50 dark:bg-dark-bg-2/50;
+  }
+
+  th {
+    @apply border-[1.5px] border-light-fg-dimmer/50 dark:border-dark-fg-dimmer/50 px-3 py-2 text-left font-medium;
+  }
+
+  td {
+    @apply border-[1.5px] border-light-fg-dimmer/50 dark:border-dark-fg-dimmer/50 px-3 py-2 align-top;
+  }
+
+  tr:nth-child(even) td {
+    @apply bg-light-bg-2/25 dark:bg-dark-bg-2/25;
+  }
+
+  img {
+    @apply max-w-full h-auto rounded mx-auto;
+  }
+
+  figure {
+    @apply my-2;
+
+    figcaption {
+      @apply text-sm text-light-fg-dim dark:text-dark-fg-dim text-center mt-2;
     }
+  }
 
-    & h3 {
-      @apply text-xl font-medium mt-2;
-    }
+  mark {
+    @apply bg-yellow-200 px-0.5 rounded;
+  }
 
-    & h4 {
-      @apply text-xl font-medium mt-1;
-    }
+  sup {
+    /* @apply text-xs align-super; */
+  }
 
-    & h5 {
-      @apply text-lg font-medium mt-1;
-    }
-
-    & h6 {
-      @apply text-base font-medium mt-1;
-    }
-
-    & p { }
-
-    & a {
-      @apply link;
-    }
-
-    & strong {
-      @apply font-medium;
-    }
-
-    & em {
-      @apply italic;
-    }
-
-    & del {
-      @apply line-through decoration-[1.5px] text-light-fg-dim dark:text-dark-fg-dim;
-    }
-
-    & ul {
-      @apply list-disc pl-6 flex flex-col gap-1;
-    }
-
-    & ol {
-      @apply list-decimal pl-6 flex flex-col gap-1;
-    }
-
-    & blockquote {
-      @apply border-l-4 border-light-fg-dimmer dark:border-dark-fg-dimmer pl-4 text-light-fg-dim dark:text-dark-fg-dim;
-    }
-
-    & code {
-      @apply p-0.75 pb-0.5 rounded text-sm font-mono;
-      @apply border border-light-fg-dimmer/50 dark:border-dark-fg-dimmer/50 bg-light-bg-2 dark:bg-dark-bg-2;
-    }
-
-    & pre {
-      @apply p-4 overflow-x-auto text-sm bg-light-bg-2 dark:bg-dark-bg-2 rounded-sm my-2;
-
-      & code {
-        @apply bg-transparent border-0 text-inherit p-0 rounded-none;
-      }
-    }
-
-    & hr {
-      @apply border-0 border-t border-light-fg-dimmer dark:border-dark-fg-dimmer my-2;
-    }
-
-    & table {
-      @apply w-full border-collapse my-2 text-sm;
-    }
-
-    & thead {
-      @apply bg-light-bg-2/50 dark:bg-dark-bg-2/50;
-    }
-
-    & th {
-      @apply border-[1.5px] border-light-fg-dimmer/50 dark:border-dark-fg-dimmer/50 px-3 py-2 text-left font-medium;
-    }
-
-    & td {
-      @apply border-[1.5px] border-light-fg-dimmer/50 dark:border-dark-fg-dimmer/50 px-3 py-2 align-top;
-    }
-
-    & tr:nth-child(even) td {
-      @apply bg-light-bg-2/25 dark:bg-dark-bg-2/25;
-    }
-
-    & img {
-      @apply max-w-full h-auto rounded mx-auto;
-    }
-
-    & figure {
-      @apply my-2;
-
-      & figcaption {
-        @apply text-sm text-light-fg-dim dark:text-dark-fg-dim text-center mt-2;
-      }
-    }
-
-    & mark {
-      @apply bg-yellow-200 px-0.5 rounded;
-    }
-
-    & sup {
-      /* @apply text-xs align-super; */
-    }
-
-    & sub {
-      /* @apply text-xs align-sub; */
-    }
+  sub {
+    /* @apply text-xs align-sub; */
   }
 }
