@@ -11,7 +11,7 @@ pub(crate) async fn about_page(
   let page = html! {
     p { "My name is John Lewis, and I'm a software developer. I work primarily in Rust, and I love things that are truly innovative. I have a driving desire to evaluate things from first principles and to conduct my work with care." }
 
-    p { "I was born and raised in Texas, and spent some time living in Switzerland." }
+    p { "I was born and raised in Texas, and spent some time living in Switzerland and Seattle." }
 
     p { "I love Jesus and owe my life to him. He is my everything. He is the reason I strive to build with excellence." }
 
