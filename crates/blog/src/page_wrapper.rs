@@ -24,7 +24,6 @@ pub(crate) fn page_wrapper(
   const HEAD_TITLE_PREFIX: &str = "John Lewis";
 
   let stylesheet = ctx.state().stylesheet();
-  let nonce = ctx.nonce();
 
   let preload_fonts = PRELOAD_FONT_PATHS.iter().map(|p| html! {
     link rel="preload" href=(p) as="font" type="font/woff2" crossorigin="anonymous";
@@ -47,13 +46,13 @@ pub(crate) fn page_wrapper(
         title { (head_title) }
 
         // include columbo swap script
-        script nonce=(nonce) { (PreEscaped(columbo::GLOBAL_SCRIPT_CONTENTS)) }
+        script { (PreEscaped(columbo::GLOBAL_SCRIPT_CONTENTS)) }
 
         // load htmx
         script src=(HTMX_ASSET_PATH) { }
 
         // main stylesheet
-        style nonce=(nonce) { (PreEscaped(stylesheet)) }
+        style { (PreEscaped(stylesheet)) }
 
         // arborium highlighting
         link rel="stylesheet" href="/dist/base-arborium.css";
@@ -61,7 +60,7 @@ pub(crate) fn page_wrapper(
         link rel="stylesheet" href="/dist/cattpuccin-latte.css";
 
         // font stylesheets
-        style nonce=(nonce) { (PreEscaped(include_css!("../../style/fonts/ibm_plex_serif.css"))) }
+        style { (PreEscaped(include_css!("../../style/fonts/ibm_plex_serif.css"))) }
 
         // preload fonts
         @for preload_font in preload_fonts {
